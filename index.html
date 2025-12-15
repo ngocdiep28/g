@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đoàn thuyền đánh cá - hiệu ứng</title>
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#87CEEB; /* Xanh da trời */
+    overflow:hidden;
+}
+.container{
+    max-width:700px;
+    margin:30px auto;
+    background:#ffffffdd;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    padding:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.menu{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+.menu button{
+    background:#0097a7;
+    border:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.menu button:hover{
+    background:#006064;
+}
+
+.page{
+    display:none;
+    position:absolute;
+    width:100%;
+    top:0;
+    left:100%;
+    transition: all 0.6s ease;
+}
+.page.active{
+    display:block;
+    left:0;
+}
+
+h2{color:#004d40;}
+p{color:#333;}
+img{width:100%; border-radius:15px; margin-top:10px;}
+
+/* Hiệu ứng mặt trời */
+.sun{
+    position:absolute;
+    top:-100px;
+    left:50%;
+    transform:translateX(-50%);
+    width:120px;
+    animation:sunDown 10s infinite alternate;
+}
+@keyframes sunDown{
+    0%{top:-100px; opacity:1;}
+    100%{top:50px; opacity:0.8;}
+}
+
+/* Hiệu ứng buồm thuyền */
+.sail{
+    width:80px;
+    position:relative;
+    animation:sailSwing 2s infinite alternate ease-in-out;
+}
+@keyframes sailSwing{
+    0%{transform: rotate(-5deg);}
+    100%{transform: rotate(5deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="menu">
+        <button onclick="showPage('home')">Trang chủ</button>
+        <button onclick="showPage('gioithieu')">Giới thiệu tác phẩm</button>
+        <button onclick="showPage('nghethuat')">Nghệ thuật</button>
+    </div>
+
+    <div id="home" class="page active">
+        <h2>💗 Chào mừng</h2>
+        <p>Đây là phần mềm giới thiệu tác phẩm <b>"Đoàn thuyền đánh cá"</b></p>
+        <img class="sun" src="https://i.ibb.co/FK2D3kP/sunset-sea.jpg" alt="Mặt trời">
+        <img class="sail" src="https://i.ibb.co/3rR2fQF/sea-boat.jpg" alt="Buồm thuyền">
+    </div>
+
+    <div id="gioithieu" class="page">
+        <h2>🌸 Giới thiệu tác phẩm</h2>
+        <p>• Tác giả: Huy Cận (Cù Huy Cận, 1919–2005), quê Vụ Quang, Hà Tĩnh.</p>
+        <p>• Hoàn cảnh sáng tác: Năm 1958, trong chuyến đi thực tế vùng mỏ Quảng Ninh, chứng kiến lao động hăng say của ngư dân miền Bắc.</p>
+        <p>• Nội dung chính: Ca ngợi vẻ đẹp biển cả Việt Nam và sức lao động nhiệt huyết.</p>
+        <img class="sun" src="https://i.ibb.co/FK2D3kP/sunset-sea.jpg" alt="Mặt trời">
+        <img class="sail" src="https://i.ibb.co/3rR2fQF/sea-boat.jpg" alt="Buồm thuyền">
+    </div>
+    <div id="nghethuat" class="page">
+        <h2>🎨 Nghệ thuật</h2>
+        <p>• Hình ảnh thơ kỳ vĩ, tầm vũ trụ: “Mặt trời xuống biển như hòn lửa”, “Thuyền ta lái gió với buồm trăng”.</p>
+        <p>• Nhịp điệu khỏe khoắn, hào hùng, giàu âm hưởng lạc quan.</p>
+    </div>
+</div>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+        p.style.left='100%';
+    });
+    let page = document.getElementById(id);
+    page.classList.add('active');
+    page.style.left='0';
+}
+</script>
+
+</body>
+</html>
